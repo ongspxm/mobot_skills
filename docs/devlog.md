@@ -20,6 +20,12 @@ potential backlog:
 todos:
 - (... one-liner that i haven't expanded on ...)
 
+## 2026-11-30 DONE. track active devlog work
+devlog has no way to track task in progress or point to task worktree
+docs/devlog.md. Add DOING state and worktree pointer; require commit before gwtadd
+spong/setup-devlog/templates/docs/devlog.md. Keep new states and migration rule in setup template
+spong/todolist/SKILL.md. Follow main devlog worktree pointer to task todo
+
 ## 2026-11-29 DONE. clear tmux sessions with gone roots
 tmux sessions stay alive after project folders vanish
 spong/clear-tmux/scripts/clear-tmux.sh. find stale roots; close sessions; verify

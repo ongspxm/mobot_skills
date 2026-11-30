@@ -9,6 +9,7 @@ Keep todo.txt at active git worktree root ("$(git rev-parse --show-toplevel)/tod
 Live scratchpad written BEFORE edits and updated during work, NOT a post-hoc changelog (use "docs/devlog.md" or git commits for history).
 
 Optional: To watch progress while work runs, run from worktree root: "watch tail -n 20 todo.txt"
+For a DOING task in devlog.md on the main branch, follow its "worktree:" path to code and todo.txt.
 
 ## Setup (once per session)
 
