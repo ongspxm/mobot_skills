@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+name=$(git config user.name)
+email=$(git config user.email)
+
+[[ "$(git show -s --format='%an <%ae>' HEAD)" == "$name <$email>" ]] && exit 0
+
+env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL \
+  -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL \
+  git -c core.hooksPath=/dev/null \
+    -c user.name="$name" \
+    -c user.email="$email" \
+    commit --amend --no-edit --reset-author >/dev/null
