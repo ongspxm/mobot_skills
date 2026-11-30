@@ -20,6 +20,11 @@ potential backlog:
 todos:
 - (... one-liner that i haven't expanded on ...)
 
+## 2026-11-29 DONE. clear tmux sessions with gone roots
+tmux sessions stay alive after project folders vanish
+spong/clear-tmux/scripts/clear-tmux.sh. find stale roots; close sessions; verify
+spong/clear-tmux/SKILL.md. tell agent when to run script
+
 ## 2026-11-28 DONE. show live todolist progress
 need quick way to track task progress while work runs
 todo.txt stays live, but skill has no watch hint
