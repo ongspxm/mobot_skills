@@ -7,7 +7,7 @@ entries cover:
 split multiline, one point per line.
 states: TODO new, DOING active, DONE done, PARK on hold, REJECT wontfix.
 Set DOING on main when work starts; end as DONE, PARK, or REJECT.
-DOING entries add worktree: branch -> path. Commit devlog.md on main before gwtadd (this makes sure devlog entry is on that branch); keep task steps in that worktree's todo.txt.
+DOING entries add worktree: branch -> path. Commit devlog.md on main before gwtadd (this makes sure devlog entry is on that branch); keep task steps in that worktree's todo.txt (with devlog: YYYY-MM-DD <short title>).
 ORDER: older entries at bottom
 entry heading: ## YYYY-MM-DD <STATE>. <short title>
 Put one blank line before each entry heading.

@@ -10,7 +10,7 @@ Clean pause and cold-start resume across sessions.
 5. Report current step, file and branch pointers, and exact first resume action.
 
 #### Resume
-1. Read todo.txt, "git log -n 10", and "git diff" against base.
+1. Read todo.txt (plus any linked "devlog:" entry in "docs/devlog.md"), "git log -n 10", and "git diff" against base.
 2. Missing or stale trail -> rebuild brief from active harness chat history, open branches/PRs ("gh pr list"), and recent commits/issues; check live repo state first.
 3. Trust prior trail; diff done vs pending and do not redo finished steps.
 4. Verify resume state once on real artifact, then run matching playbook for remaining work.

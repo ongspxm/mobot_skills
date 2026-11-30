@@ -30,8 +30,13 @@ Match task to playbooks/<name>.md.
 For large tasks where no playbook fits, run playbooks/custom-flow.md.
 Run read-only steps first -> after gate OK, copy remaining steps with todolist skill and run step by step.
 
-Core: investigate, design, implement, debug, refactor, review
-Situation: perf, handoff, research, custom-flow, authoring-a-skill
+Core flow:
+- playbooks/dig.md: understand code, trace path, or find root cause (read-only).
+- playbooks/design.md: pick data shape, boundaries, or prototype before unclear or cross-module edits.
+- playbooks/implement.md: build features, focused edits, or bug fixes.
+- playbooks/review.md: audit code, diffs, plans, or PRs before calling work done.
+
+Situation: refactor, perf, handoff, research, custom-flow, authoring-a-skill
 
 ## msg for users
 
