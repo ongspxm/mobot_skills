@@ -5,7 +5,7 @@ entries cover:
 - rough shape of change per component/area
 
 split multiline, one point per line.
-states: TODO for new, DONE for completed, PARK for future, REJECT for wontfix.
+states: TODO for new, DONE for completed, PARK for future tasks put on hold, REJECT for wontfix.
 ORDER: older entries at bottom
 entry heading: ## YYYY-MM-DD <STATE>. <short title>
 Put one blank line before each entry heading.
