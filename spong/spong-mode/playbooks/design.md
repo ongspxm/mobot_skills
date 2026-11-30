@@ -6,7 +6,7 @@ Run before new abstractions, cross-module or data-shape changes, or unclear edit
 2. Check deletion, reuse, stdlib, and native behavior before designing new code.
 3. Read current shapes, callers, owners, boundaries, and failure paths.
 4. Pick smallest clear data shape and owner (state machine, table, or union over scattered booleans). When adding new requirement, redesign as if it existed from day one instead of bolting it on.
-5. Sketch key types, Production and Tests call graphs, and ordered tracer-bullet steps.
+5. Sketch key types, Production and Tests call graphs, and ordered steps (thin happy-path slice end to end first, then rest).
 6. If reading cant settle real fork: draft prototype variants + experiment plan for gate; write no prototype code yet.
 7. Plan errors, logs, caller migration, old-path deletion, checks.
 8. Pause at gate (spong-mode skill): show files, diffs, checks; ask "pausing here, back to user: ok to go?".
