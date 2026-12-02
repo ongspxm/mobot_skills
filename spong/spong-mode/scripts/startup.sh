@@ -27,11 +27,13 @@ gwtadd() {
 }
 gwtdel() {
     local mode="-d" wt githome branch
+    local flag_force=""
     while [ $# -gt 0 ]; do
         case "$1" in
+            --force) flag_force="--force"; shift ;;
             -D) mode="-D"; shift ;;
             -k) mode=""; shift ;;
-            -h|--help) echo "usage: gwtdel [-D|-k]"; return 0 ;;
+            -h|--help) echo "usage: gwtdel [-D|-k|--force]"; return 0 ;;
             *) echo "gwtdel: unknown flag: $1" >&2; return 2 ;;
         esac
     done
@@ -42,7 +44,7 @@ gwtdel() {
         return 1
     fi
     branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)
-    git -C "$githome" worktree remove "$wt" || return $?
+    git -C "$githome" worktree remove ${flag_force:+"$flag_force"} "$wt" || return $?
     cd "$githome" || return 1
     if [ -n "$mode" ] && [ -n "$branch" ]; then
         git branch "$mode" "$branch"

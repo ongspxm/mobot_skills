@@ -7,6 +7,7 @@ if [[ "$current_worktree" == "$main_worktree" ]]; then
     exit 1
 fi
 
+rm -rf docs/devlog.md
 rm -rf pstack
 rm -rf DEPRECATED
 rm -rf .agents

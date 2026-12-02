@@ -12,6 +12,6 @@ Change structure with zero behavior change. Keep separate from feature or bug ed
 8. Migrate all callers + delete old API in one wave; keep no compat shims unless needed.
 9. Prove outputs unchanged on real artifact (diff old vs new output or run smoke check).
 10. Check reader load; if diff adds indirection without clearing flow, revert.
-11. After OK, commit deletion separate from reshape -> run playbooks/review.md.
+11. Run playbooks/review.md; on commit after OK, split deletion from reshape.
 
 Reply with: structure changed, pin used, equivalence proof, reader-load delta, commits.

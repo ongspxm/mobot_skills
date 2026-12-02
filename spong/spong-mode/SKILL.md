@@ -19,8 +19,8 @@ Run at session start:
 ## gate
 
 1. Read + draft first (never pause): read target files, inspect "git diff"/"git log", run read-only repros/baselines, draft exact prose or diff. Never ask "ok to go?" to read or draft.
-2. Pause once before edits unless user said "just do" or approved exact change: show exact docs/prose text (e.g., "docs/devlog.md") or target files + shape + diff + checks, then ask "pausing here, back to user: ok to go?". Suggestion, review finding, or unapproved design != approval.
-3. After OK, write "todo.txt" and finish approved steps (no per-file pause). Re-pause only on scope/design change, new fork, or boundary action: commit/push, "merge-worktree", or unapproved "docs/devlog.md" edit.
+2. Pause once before edits unless user said "just do" or approved exact change: show exact docs/prose text (e.g., "docs/devlog.md") or target files + shape + diff + checks, then ask "pausing here, back to user: ok to go?". If targeting a worktree (existing or planned "gwtadd <branch>"), end message with "WT=<worktree-branchname>". Suggestion, review finding, or unapproved design != approval.
+3. After OK, write "todo.txt" and finish approved steps (no per-file pause). When user invokes "merge-worktree", treat code and local merge steps as approved; skip code review and extra approval. Re-pause only on scope/design change, new fork, commit/push, or unapproved "docs/devlog.md" edit.
 
 ## playbooks
 
@@ -52,7 +52,7 @@ Read leaf skill ($SPONGPATH/../principle-<name>/SKILL.md) in full before citing.
 Each entry names when it applies.
 
 ### Core
-- delete-first: Refactoring, sizing a diff, or before adding code. Delete dead code first, prefer stdlib, smallest diff wins.
+- code-is-liability: Refactoring, sizing a diff, or before adding code. Delete dead code first, prefer stdlib, smallest diff wins.
 - cut-layers: Code hard to trace or tempted to add wrappers/state. Inline one-caller wrappers, shrink mutable state.
 - signpost-code: Flat code or reviewing comments. Mark sections, big steps, once-stated conventions, and intent; strip slop and alibis (audit with audit-comments skill).
 
@@ -72,7 +72,8 @@ Each entry names when it applies.
 
 ## git
 
+Leave changes unstaged by default; commit only when asked, in merge-worktree, or after handoff OK.
 Commit messages: "feat/fix/chore/docs: component. description".
 Split by cohesive concern; no dump commits and no one-file-per-commit.
-Worktrees: use gwtadd and gwtdel (in scripts/startup.sh). gwtdel deletes branch by default (-D after cherry-pick/squash, -k to keep).
+Worktrees: work in gwtadd, never directly on main (except docs/devlog.md and merge-worktree). Clean up with gwtdel (-D after cherry-pick/squash, -k to keep).
 On commit or push, reply with: affected commits, branch, current git status.

@@ -40,7 +40,7 @@ When user asks to check todo.txt or todolist:
 
 ## Rules
 - Never "git add" or commit todo.txt.
-- If branched from main or started from a devlog.md entry, add "devlog: YYYY-MM-DD <short title>" under "# plan:" (full date + title; same day can have 2+ entries).
+- If branched from main or started from a devlog.md entry, add "existing devlog: YYYY-MM-DD <short title>" under "# plan:" (full date + title; same day can have 2+ entries).
 - If setup reports EXISTING todo.txt: read it and tell user in 1 line (open/done count + last topic). If open "[ ]" tasks exist, confirm whether to resume, check off done items, mark "NOFIX", or append new section below.
 - Write "[ ]" tasks BEFORE editing code. Never add pre-checked "[x]" after work finishes.
 - Write tasks in smart caveman form: terse, plain ASCII, no filler.
@@ -51,7 +51,7 @@ When user asks to check todo.txt or todolist:
 
 ## Format
 
-Use "# fixes" for independent light fixes on main (reuse trailing "# fixes" or append "# fixes" at bottom).
+Use "# fixes" for independent light fixes (reuse trailing "# fixes" or append "# fixes" at bottom).
 Use "# plan: <goal>" for multi-step work or playbooks (append new block at bottom when plan changes or new big task starts).
 
 ```text
@@ -64,7 +64,7 @@ Use "# plan: <goal>" for multi-step work or playbooks (append new block at botto
   next: Add per-key timeout in web/app_harness.js.
 
 # plan: <what we are building>
-devlog: YYYY-MM-DD <short title>
+existing devlog: YYYY-MM-DD <short title>
 shape: <key files / constraints>
 
 - [x] Save bug repro trace -> /tmp/bug-yyy.txt (/tmp/bug-yyy.txt shows parse crash)

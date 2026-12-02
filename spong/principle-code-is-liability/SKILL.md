@@ -1,9 +1,9 @@
 ---
-name: principle-delete-first
+name: principle-code-is-liability
 description: Delete dead code and do cleanup before building. Prefer native stdlib, smallest diff wins.
 ---
 
-# Delete First
+# Code Is Liability
 
 Code is liability. Remove before you build.
 
