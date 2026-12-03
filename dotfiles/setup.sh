@@ -81,7 +81,6 @@ aifiles "$HOME/.config/opencode"
 aifiles "$HOME/.copilot"
 
 ln -sfn "$DIRNAME/../pi-stuff/pi-extensions" "$HOME/.pi/agent/extensions"
-bash "$DIRNAME/../scripts/setup-githooks.sh"
 
 [ -f "$HOME/.bashrc" ] || : > "$HOME/.bashrc"
 if ! grep -Fqx "source \$HOME/startup.sh" "$HOME/.bashrc"; then
