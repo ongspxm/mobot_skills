@@ -8,6 +8,54 @@ tmux0() {
     TERM=tmux-256color tmux -u new-session -As "${n//[.:]/_}"
 }
 
+tmuxdel() {
+    if (($#)); then
+        printf 'Usage: tmuxdel\n' >&2
+        return 2
+    fi
+
+    local ids
+    ids=$(tmux list-sessions -F '#{session_id}') || return 1
+    if [[ -z $ids ]]; then
+        printf 'No tmux sessions.\n'
+        return 0
+    fi
+
+    local id root failed=0 stale=0
+    while IFS= read -r id; do
+        if ! root=$(tmux display-message -p -t "$id" '#{session_path}') || [[ -z $root ]]; then
+            printf 'SKIP %s: root lookup failed\n' "$id"
+            continue
+        fi
+
+        if [[ -d $root ]]; then
+            printf 'KEEP %s root=%q\n' "$id" "$root"
+        else
+            printf 'STALE %s root=%q\n' "$id" "$root"
+            stale=1
+            if tmux kill-session -t "$id"; then
+                printf 'CLOSED %s root=%q\n' "$id" "$root"
+                if tmux has-session -t "$id" 2>/dev/null; then
+                    printf 'VERIFY FAIL %s still exists\n' "$id"
+                    failed=1
+                fi
+            else
+                printf 'FAIL %s root=%q\n' "$id" "$root"
+                failed=1
+            fi
+        fi
+    done <<< "$ids"
+
+    if ((failed)); then
+        return 1
+    fi
+    if ((!stale)); then
+        printf 'No stale sessions.\n'
+        return 0
+    fi
+    printf 'Verify passed.\n'
+}
+
 tuicr() {
     command tuicr --stdout "$@"
 }

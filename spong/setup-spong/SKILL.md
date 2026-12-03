@@ -15,7 +15,7 @@ setup="./dotfiles/setup.sh"
 printf '\n' | bash "$setup"
 ```
 
-2. Source "$HOME/startup.sh" (symlinked from "dotfiles/startup.sh") if current shell needs helpers ("tmux0", "tuicr", "gwtadd", "gwtdel").
+2. Source "$HOME/startup.sh" (symlinked from "dotfiles/startup.sh") if current shell needs helpers ("tmux0", "tmuxdel", "tuicr", "gwtadd", "gwtdel").
 3. Verify installed links:
 
 ```bash
