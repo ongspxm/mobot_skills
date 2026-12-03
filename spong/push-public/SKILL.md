@@ -5,55 +5,41 @@ description: Publish main's tree on public as clean commits, without main histor
 
 # Push Public
 
-Publish "main" as clean commits on "public/main". Public keeps its own history.
+Publish "main" -> "public/main" as clean concern-split commits. Public keeps own history.
+
+## 1. Prep worktree and diff (no pause)
+
+1. Run "git fetch public main". Reuse "public" worktree from "git worktree list --porcelain", or add "$root/.wt-public" on "public" ("-b public public/main" if new; "root" = main worktree).
+2. Switch to the public worktree, then clean and rebase onto "public/main":
 
 ```bash
-if ! git remote get-url public >/dev/null 2>&1; then
-  echo "public remote missing" >&2
-  exit 1
-fi
+git reset --hard HEAD &&
+git clean -fd &&
+git rebase public/main
+```
 
-git fetch public main
-git fetch origin main --prune
-orig_ref=$(git symbolic-ref -q --short HEAD || git rev-parse --short HEAD)
-git checkout main && git pull --ff-only origin main && git checkout "$orig_ref"
+3. Load "main" files (HEAD stays "public"), run pushpublic.sh, save target tree, unstage:
 
-root=$(git rev-parse --show-toplevel)
-if ! git worktree list --porcelain | grep -qx 'branch refs/heads/public'; then
-  git -C "$root" worktree add .wt-public public
-fi
-
-cd "$root/.wt-public"
-before=$(git rev-parse HEAD)
-git read-tree --reset -u main
+```bash
+git read-tree --reset -u main &&
+{ [[ ! -e pushpublic.sh ]] || bash pushpublic.sh; } &&
+git add -u &&
+git update-ref refs/worktree/public-target "$(git write-tree)" &&
 git reset
-[[ -e pushpublic.sh ]] && bash pushpublic.sh
-
-git diff --stat
-git diff
-
-git push public public:main
-git log --oneline "$before..HEAD"
 ```
 
-Keep .wt-public for later syncs; never create another public checkout.
-"git read-tree --reset -u main" replaces tracked tree and index with main; HEAD stays public.
-Run "git status". Unstaged changes -> continue; clean tree -> nothing to publish.
-Read full "git diff" before every commit. Group files and hunks by concern (spong-mode skill git rules).
+4. Run "git diff --quiet HEAD refs/worktree/public-target" -> exit 0 means "git update-ref -d refs/worktree/public-target" and stop. Else read "git diff --stat HEAD refs/worktree/public-target" and "git diff HEAD refs/worktree/public-target" ("git log -n 20 --oneline main" for intent only), then split files/hunks by concern (spong-mode skill git rules; never generic sync).
 
-Never touch main branch; leave it as-is. All work stays on public branch.
+## 2. Gate
 
-## pushpublic.sh
-Cleanup script run before committing (strip secrets, logfiles, artifacts).
-Ensure pushpublic.sh starts with this guard; add at top if missing:
+Pause at spong-mode gate: show planned commits (message + files/hunks).
+Unless i say to just go, in that case, just go ahead.
 
-```
-main_worktree=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
-current_worktree=$(git rev-parse --show-toplevel)
-if [[ "$current_worktree" == "$main_worktree" ]]; then
-    echo "pushpublic.sh must be run from a worktree, not the main worktree" >&2
-    exit 1
-fi
-```
+## 3. Commit and push
 
-Reply with: list of new commits on public branch.
+1. Save "before=$(git rev-parse HEAD)".
+2. Each planned commit: stage files/hunks ("git add -f -- <paths>" or "git add -p"), read "git diff --cached", commit.
+3. Verify parity: "git diff --exit-code HEAD refs/worktree/public-target && test -z "$(git status --short -uall)" && git update-ref -d refs/worktree/public-target".
+4. Run "git push public public:main && git log --oneline $before..HEAD".
+
+Reply with: new commits on public.
