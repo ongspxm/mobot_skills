@@ -1,4 +1,4 @@
-### Refactor
+# Refactor
 
 Change structure with zero behavior change. Keep separate from feature or bug edits.
 

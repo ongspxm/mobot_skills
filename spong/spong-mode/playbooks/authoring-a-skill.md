@@ -1,4 +1,4 @@
-### Writing or modifying a skill
+# Writing or modifying a skill
 
 You own the skill's voice.
 

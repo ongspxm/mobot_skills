@@ -1,4 +1,4 @@
-### Custom Flow
+# Custom Flow
 
 Large, multi-phase, or cross-cutting work where no single playbook fits.
 
@@ -11,6 +11,6 @@ Large, multi-phase, or cross-cutting work where no single playbook fits.
    Split shared state first: give parallel workers own files, keys, or gwtadd worktrees -> merge on read; use lock or single writer only when shared target is real invariant.
 7. Verify unit and live behavior per slice before starting next.
 8. Run playbooks/review.md per slice only when user requests review. If user invokes "merge-worktree", treat code as approved and skip review.
-9. Merge slices with merge-worktree skill when user invokes it; that invocation approves code. If merge updates "docs/devlog.md", draft the change and wait for explicit OK before editing.
+9. Merge slices with merge-worktree skill when user invokes it (approves code). If merge adds "docs/devlog.md" entry or edits prose -> draft and wait OK.
 
 Reply with: slice graph, status per slice, check evidence, open items.

@@ -1,4 +1,4 @@
-### Perf
+# Perf
 
 Measurable speedups, trace analysis, and metric hillclimb.
 

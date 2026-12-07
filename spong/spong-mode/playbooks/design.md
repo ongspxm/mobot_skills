@@ -1,4 +1,4 @@
-### Design
+# Design
 
 Run before new abstractions, cross-module or data-shape changes, or unclear edits.
 

@@ -29,6 +29,7 @@ Examples:
    - Trivial typo or style nit -> fix directly, no CR.
    - Real issue or question -> add "CR [<who>]: <ask>" above target line.
 2. Address CR (implement or CR pass):
+   - Read prior "XCR" lines in same thread + surrounding code first so fix/reply honors earlier decisions.
    - Fix or reply -> flip "CR" -> "XCR", keep ask (or short summary), add "| <reply>" or next-line "XCR [<who>]: <reply>".
    - Never drop ask. Never delete "CR" or "XCR" here (even if fixed or owner unclear) -> leave for reviewer verify.
 3. Verify XCR (reviewer or explicit clear only):
@@ -42,9 +43,9 @@ Examples:
 
 Batch-handle open "CR"s. Never delete "CR"/"XCR".
 
-1. Read + group (read-only): run find command + read code around each "CR". Skip "XCR" unless asked to verify. Group "CR"s by root cause, symbol, or disjoint files.
+1. Read + group (read-only): run find command + read full thread (preceding "XCR" lines + open "CR") and surrounding code for each open "CR". Skip standalone "XCR" threads unless asked to verify. Group "CR"s by root cause, symbol, or disjoint files.
 2. Split: assign disjoint files per parallel group (else separate gwtadd worktrees or run sequentially); let spong-mode skill gate handle unclear or big changes.
-3. Run groups: 1 group -> run directly or subsession; 2+ groups -> parallel subsessions with "SPONGPATH=...", cr skill, plus playbooks/dig.md (trace, then flip "CR" -> "XCR" with answer) or playbooks/implement.md (fix + flip "CR" -> "XCR"). Tell workers: never delete "CR" or "XCR".
+3. Run groups: 1 group -> run directly or subsession; 2+ groups -> parallel subsessions with "SPONGPATH=...", cr skill, plus playbooks/dig.md (trace, then flip "CR" -> "XCR" with answer) or playbooks/implement.md (fix + flip "CR" -> "XCR"). Tell workers: read full thread (prior "XCR" + "CR"); never delete "CR" or "XCR".
 4. Reconcile: run combined checks + find command -> confirm targeted "CR" -> "XCR" and 0 deleted.
 
 ## Find CR/XCR

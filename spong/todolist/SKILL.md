@@ -9,7 +9,6 @@ Keep todo.txt at active git worktree root ("$(git rev-parse --show-toplevel)/tod
 Live scratchpad written BEFORE edits and updated during work, NOT a post-hoc changelog (use "docs/devlog.md" or git commits for history).
 
 Optional: To watch progress while work runs, run from worktree root: "watch tail -n 20 todo.txt"
-For a DOING task in devlog.md on the main branch, follow its "worktree:" path to code and todo.txt.
 
 ## Setup (once per session)
 
@@ -40,7 +39,8 @@ When user asks to check todo.txt or todolist:
 
 ## Rules
 - Never "git add" or commit todo.txt.
-- If branched from main or started from a devlog.md entry, add "existing devlog: YYYY-MM-DD <short title>" under "# plan:" (full date + title; same day can have 2+ entries).
+- Started from devlog.md entry -> add "existing devlog: YYYY-MM-DD <short title>" under "# plan:" (full date + title; same day can have 2+ entries).
+- New "# plan:" with no "existing devlog:" -> optional "devlog: YYYY-MM-DD DONE. <short title>" draft (1-3 lines) at top of todo.txt for "spong status" and "merge-worktree".
 - If setup reports EXISTING todo.txt: read it and tell user in 1 line (open/done count + last topic). If open "[ ]" tasks exist, confirm whether to resume, check off done items, mark "NOFIX", or append new section below.
 - Write "[ ]" tasks BEFORE editing code. Never add pre-checked "[x]" after work finishes.
 - Write tasks in smart caveman form: terse, plain ASCII, no filler.
