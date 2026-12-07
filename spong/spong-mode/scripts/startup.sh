@@ -17,6 +17,7 @@ if command -v fzf >/dev/null 2>&1; then
     fi
 fi
 
+# shellcheck disable=SC2120
 tmuxdel() {
     if (($#)); then
         printf 'Usage: tmuxdel\n' >&2
@@ -106,4 +107,7 @@ gwtdel() {
     if [ -n "$mode" ] && [ -n "$branch" ]; then
         git branch "$mode" "$branch"
     fi
+
+    # shellcheck disable=SC2119
+    tmuxdel
 }
