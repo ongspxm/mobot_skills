@@ -8,6 +8,15 @@ tmux0() {
     TERM=tmux-256color tmux -u new-session -As "${n//[.:]/_}"
 }
 
+if command -v fzf >/dev/null 2>&1; then
+    if [[ -n ${BASH_VERSION:-} ]]; then
+        eval "$(fzf --bash)"
+    elif [[ -n ${ZSH_VERSION:-} ]]; then
+        # shellcheck source=/dev/null
+        source <(fzf --zsh)
+    fi
+fi
+
 tmuxdel() {
     if (($#)); then
         printf 'Usage: tmuxdel\n' >&2
