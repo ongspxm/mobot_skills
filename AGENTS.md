@@ -24,7 +24,6 @@ USER.AGENTS.md is linked to ~/AGENTS.md (and agent dirs) via dotfiles/setup.sh, 
 Edit Spong skill source under spong/. Root setup-spong symlink points to spong/setup-spong/ for skill discovery.
 
 # devlog (your interface with dev)
-- dev gives task details via "docs/devlog.md"; read only portions relevant to task
-- read "docs/devlog.md" and draft entry first; NEVER edit without explicit OK on draft
-- Put one blank line before each "## YYYY-MM-DD ..." entry.
-- CONSISTENCY: clarify when devlog details mismatch what you are asked to do
+- dev puts task details in "docs/devlog.md"; use devlog skill for read, update, migrate
+- read only task-relevant entries; draft first, NEVER edit without OK (except "DOING -> DONE" flip in merge-worktree)
+- clarify if devlog mismatches ask
