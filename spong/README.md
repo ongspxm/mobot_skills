@@ -3,12 +3,16 @@
 inspired by pstack. pstack is improved by hill-climbing using the harness.
 spong is heavily opionated. consistent caveman wording. tight and direct, helps keeps flow consistent
 
-## typical use cases:
+entry-point: spong-mode
+
+## typical flows / use cases:
 
 ### adding a new feature
 - PROMPT: curr: xxx feature is not implemented in yyy. spong dig to see how to impl it. gimme a plan and draft devlog entry
 - (after checking and verifying plan)
 - PROMPT: ok to go. add devlog entry and do the work in a gwtadd
+- (... its doing stuff, writing code ...)
+- PROMPT: spong review, suggest how to make the git diff more spong
 
 ### opening a new investigate of a bug
 - PROMPT: obs: i was xxx happening when i was doing yyy. expect: zzz. spong dig and suggest a impl plan. draft a devlog entry.
@@ -27,3 +31,9 @@ spong is heavily opionated. consistent caveman wording. tight and direct, helps 
     - CR: spong dig how is xxx used? why do we need to define it here?
     - CR: this fn is rather light and can be inlined, do a spong review for this entire file and inline these
 - PROMPT: do a cr pass, git diff for context
+
+### resvoling pr comments
+- PROMPT: inject gh comments as cr
+- (... agent will go and pull down the comments and put them into the correct place)
+- (then git diff to see if the comments are correctly imported)
+- PROMPT: do a cr pass

@@ -55,7 +55,7 @@ Each entry names when it applies.
 ### Core
 - code-is-liability: Refactoring, sizing a diff, or before adding code. Delete dead code first, prefer stdlib, smallest diff wins.
 - cut-layers: Code hard to trace or tempted to add wrappers/state. Inline one-caller wrappers, shrink mutable state.
-- signpost-code: Flat code or reviewing comments. Mark sections, big steps, once-stated conventions, and intent; strip slop and alibis (audit with audit-comments skill).
+- signpost-code: Flat code or reviewing comments. Mark sections, big steps, once-stated conventions, and intent; strip slop and alibis.
 
 ### Architecture
 - data-shape-first: Before writing logic, or when booleans/branches grow. Design types and tables first, make invalid states unrepresentable.
@@ -74,7 +74,7 @@ Each entry names when it applies.
 ## git
 
 Leave changes uncommitted by default; commit only when asked, in merge-worktree, or after handoff OK.
-Commit messages: "feat/fix/chore/docs: component. description".
+Commit messages: "part-of-system-changed: short-desc-of-changes-made".
 Split by cohesive concern; no dump commits and no one-file-per-commit.
 Worktrees: work in gwtadd, never directly on main (except docs/devlog.md and merge-worktree). Clean up with gwtdel (-D after cherry-pick/squash, -k to keep).
 On commit or push, reply with: affected commits, branch, current git status.

@@ -11,7 +11,7 @@ Run for approved behavior changes, features, bug fixes, and focused edits.
    Address "CR"s via cr skill (batch -> "CR pass"; flip "CR" -> "XCR" keeping ask + reply; never delete "CR"/"XCR").
 6. Read principle-test-outputs-not-guts skill -> add focused tests on observable outputs, not internals.
 7. Fast check: run real checks (repro, command, UI, CLI, tests) + "pre-commit run --files <changed>" if ".pre-commit-config.yaml" exists. After 2+ failed tries on same assumption -> stop, test assumption via playbooks/dig.md, log "REVERT ..." in todo.txt, re-pause if root cause shifts.
-8. Strip slop + unused comments (keep open "CR" and pending "XCR"); leave changes uncommitted unless asked to commit.
+8. Strip slop, alibis, and unused comments via principle-signpost-code skill (keep open "CR" and pending "XCR"); leave changes uncommitted unless asked to commit.
 9. Full review: run playbooks/review.md in fresh subsession ("SPONGPATH=...") before handoff (skip in "merge-worktree"; still gate new/prose "docs/devlog.md" edits).
 
 Reply with: changes (plus root cause file:line if bug), checks + real output, remaining risk, branch/git status (plus commits if any).
