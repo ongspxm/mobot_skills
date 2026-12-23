@@ -1,6 +1,6 @@
 ---
 name: cr
-description: Leave, address, batch-triage (CR pass), and verify inline CR and XCR code review comments.
+description: Leave, pull PR reviews (gh or review.md), address, resolve all open CRs (CR pass), and verify inline CR and XCR code review comments.
 ---
 
 # CR
@@ -18,9 +18,9 @@ Examples:
 - "// CR dev: inline one-caller helper"
 - Good (inline): "// XCR dev: inline one-caller helper | done, inlined into parseCfg"
 - Good (convo):
-  "// XCR dev: inline one-caller helper with edge check"
-  "// XCR agent: inlined into parseCfg; kept nil guard"
-  "// CR dev: also handle empty string"
+  "// XCR reviewer: some comments how about the code should be written"
+  "// XCR replyer: some response to the comment"
+  "// CR dev: some new comment with more impl details"
 - Bad: "// XCR dev: done, inlined into parseCfg" (lost CR context)
 
 ## Lifecycle
@@ -41,17 +41,30 @@ Examples:
 
 ## CR pass
 
-Batch-handle open "CR"s. Never delete "CR"/"XCR".
+Calling "CR pass" means user approves resolving all open "CR"s; skip spong-mode gate. Never delete "CR"/"XCR".
+For each open "CR": patch code + flip "CR" -> "XCR" when actionable; answer + flip "CR" -> "XCR" when question, unclear, or needs decision.
+Done only when all open "CR"s are handled (0 open "CR"s left in find output).
 
 1. Read + group (read-only): run find command + read full thread (preceding "XCR" lines + open "CR") and surrounding code for each open "CR". Skip standalone "XCR" threads unless asked to verify. Group "CR"s by root cause, symbol, or disjoint files.
-2. Split: assign disjoint files per parallel group (else separate gwtadd worktrees or run sequentially); let spong-mode skill gate handle unclear or big changes.
-3. Run groups: 1 group -> run directly or subsession; 2+ groups -> parallel subsessions with "SPONGPATH=...", cr skill, plus playbooks/dig.md (trace, then flip "CR" -> "XCR" with answer) or playbooks/implement.md (fix + flip "CR" -> "XCR"). Tell workers: read full thread (prior "XCR" + "CR"); never delete "CR" or "XCR".
-4. Reconcile: run combined checks + find command -> confirm targeted "CR" -> "XCR" and 0 deleted.
+2. Split: assign disjoint files per parallel group (else separate gwtadd worktrees or run sequentially).
+3. Run groups: 1 group -> run directly or subsession; 2+ groups -> parallel subsessions with "SPONGPATH=...", cr skill, plus playbooks/dig.md (trace, then flip "CR" -> "XCR" with answer) or playbooks/implement.md (fix + flip "CR" -> "XCR"). Tell workers: skip gate; patch code if actionable else reply in "XCR"; read full thread (prior "XCR" + "CR"); never delete "CR" or "XCR".
+4. Reconcile: run combined checks + find command -> confirm 0 open "CR"s left, targeted "CR" -> "XCR", and 0 deleted.
+
+## Pull PR reviews
+
+Fetch from PR (or read existing "review.md" at worktree root):
+- eg of fetch using gh
+   - Run "gh pr view --json number" for current PR number.
+   - Fetch inline comments + review submissions: "gh api --paginate repos/{owner}/{repo}/pulls/{number}/comments" and "/reviews".
+   - Fetch PR conversation comments: "gh api --paginate repos/{owner}/{repo}/issues/{number}/comments".
+- Include newest comments from PR conversation; exclude resolved review threads (check GraphQL "reviewThreads" "isResolved" when REST lacks it).
+- If its a convo include the entire convo, only leaving the last msg as CR, the rest will be XCR
+- find matching code location and inject "CR [who] [comment-id-used-for-resolving-later]: <ask>" above target line.
 
 ## Find CR/XCR
 
 ```bash
-rg -n '(^|\s)(//|#|--|/\*|\(\*|<!--)\s*\$?X?CR\b(\s+[A-Za-z0-9_.-]+(\s+for\s+[A-Za-z0-9_.-]+)?)?\s*:'
+rg -n '(^|\W)\$?X?CR\b(\s+[A-Za-z0-9_.-]+(\s+for\s+[A-Za-z0-9_.-]+)?)?\s*:'
 ```
 
 Reply with: counts (CR open, XCR pending, deleted; 0 deleted unless explicit clear), remaining file:line list.
