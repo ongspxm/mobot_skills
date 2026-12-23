@@ -111,3 +111,7 @@ gwtdel() {
     # shellcheck disable=SC2119
     tmuxdel
 }
+
+dwmloop() {
+    nohup ~/.xinitrc do_loop &
+}

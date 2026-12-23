@@ -23,17 +23,21 @@ do_vol() {
     fi
 }
 
-
-pgrep dwm || {
+do_loop() {
     while true; do
     bat_a=$(cat /sys/class/power_supply/BAT0/capacity)
     bat_s=$(cat /sys/class/power_supply/BAT0/status | cut -c1)
         xsetroot -name "$bat_s$bat_a | VOL:$(do_vol) | $(date '+%Y-%m-%d %H:%M')"
         sleep 60
-    done &
+    done
+}
 
+pgrep dwm || {
+    do_loop &
     xset s off &
     xset -dpms &
     xset s noblank &
     exec dwm
 }
+
+[ ! -z $1 ] && do_loop
